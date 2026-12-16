@@ -1,0 +1,47 @@
+# Integración continua: en cada push o pull request, GitHub revisa la calidad del proyecto.
+# Si algún paso falla (lint, pruebas unitarias o cobertura unitaria bajo 90%, pruebas E2E o
+# cobertura E2E bajo 50%), el commit queda marcado con ❌.
+name: Calidad
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Linting (ESLint)
+        run: npm run lint
+
+      - name: Pruebas unitarias y cobertura (Jest + React Testing Library)
+        run: npm test -- --coverage
+
+      # Mismo comando que en el computador: levanta la app instrumentada, ejecuta Cypress
+      # y al final calcula la cobertura E2E (falla si es menor al 50%)
+      - name: Pruebas E2E y cobertura E2E (Cypress + nyc)
+        run: npm run test:e2e
+
+      # Los reportes HTML de cobertura quedan descargables en la página de la ejecución
+      - name: Guardar reportes de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-cobertura
+          path: |
+            coverage/
+            coverage-e2e/
+          if-no-files-found: ignore

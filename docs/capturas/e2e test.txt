@@ -1,0 +1,239 @@
+
+D:\Escritorio\DUOC\09\Front II\EFT\biblioteca>npm run test:e2e
+
+> biblioteca-lecturas-para-todos@1.0.0 test:e2e
+> start-server-and-test dev:e2e http://127.0.0.1:5173 cy:run && nyc report
+
+1: starting server using command "npm run dev:e2e"
+and when url "[ 'http://127.0.0.1:5173' ]" is responding with HTTP status code 200
+running tests using command "npm run cy:run"
+
+
+> biblioteca-lecturas-para-todos@1.0.0 dev:e2e
+> vite --mode e2e
+
+vite:istanbul> Sourcemaps was automatically enabled for code coverage to be accurate.
+To hide this message set build.sourcemap to true, 'inline' or 'hidden'.
+
+  VITE v8.3.8   e2e   ready in 1869 ms
+
+  ➜  Local:   http://127.0.0.1:5173/
+11:21:29 p. m. [vite] (client) [optimizer] scanning dependencies...
+
+> biblioteca-lecturas-para-todos@1.0.0 cy:run
+> cypress run
+
+
+
+====================================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.4.0                                                                         │
+  │ Browser:        Electron 150 (headless) (deprecated)                                           │
+  │ Node Version:   v24.1.0 (C:\Program Files\nodejs\node.exe)                                     │
+  │ Specs:          4 found (1-inicio.cy.js, 2-libros.cy.js, 3-usuarios.cy.js, 4-navegacion.cy.js) │
+  │ Searched:       cypress/e2e/**/*.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  1-inicio.cy.js                                                                  (1 of 4)
+
+
+  Inicio
+    √ muestra las cifras de la biblioteca y los géneros que entrega la API REST (1628ms)
+    √ al elegir un género abre Libros con ese género ya seleccionado (1185ms)
+    √ si falla el resumen, avisa en esa sección y Reintentar lo recupera (936ms)
+
+
+  3 passing (4s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     4 seconds                                                                        │
+  │ Spec Ran:     1-inicio.cy.js                                                                   │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  2-libros.cy.js                                                                  (2 of 4)
+
+
+  Libros por género
+    √ muestra como máximo 10 libros del género con su ISBN, copias y usuarios con préstamo (1667ms)
+    √ cambiar de género hace una consulta GraphQL nueva; volver a uno ya visto usa la caché (1534ms)
+    √ busca por autor o ISBN y filtra los libros con copias disponibles (1566ms)
+    √ el detalle del libro muestra quién lo tiene y desde cuándo; al volver se conservan los filtros (1611ms)
+    √ si la consulta GraphQL falla, informa el problema y Reintentar recupera los libros (1332ms)
+
+
+  5 passing (8s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     8 seconds                                                                        │
+  │ Spec Ran:     2-libros.cy.js                                                                   │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  3-usuarios.cy.js                                                                (3 of 4)
+
+
+  Usuarios y préstamos
+    √ lista los usuarios con la cantidad de libros prestados y vencidos (1178ms)
+    √ al elegir un usuario muestra cada libro prestado con título, autor, ISBN y fechas (1091ms)
+    √ muestra el historial de devoluciones y permite ir al libro (966ms)
+    √ busca por nombre y filtra quienes tienen préstamos vencidos (862ms)
+    √ un usuario inexistente muestra "No encontramos lo que buscas" (606ms)
+    √ en celular la lista y el detalle se muestran por separado (1008ms)
+
+
+  6 passing (6s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      6                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     6 seconds                                                                        │
+  │ Spec Ran:     3-usuarios.cy.js                                                                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Running:  4-navegacion.cy.js                                                              (4 of 4)
+
+
+  Navegación y preferencias
+    √ el menú lleva a cada sección y marca la activa (1142ms)
+    √ una ruta inexistente muestra la página 404 (360ms)
+    √ el tema oscuro se activa y se mantiene al recargar la página (673ms)
+    √ en celular el menú sigue visible y usable (939ms)
+
+
+  4 passing (4s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     3 seconds                                                                        │
+  │ Spec Ran:     4-navegacion.cy.js                                                               │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+====================================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ √  1-inicio.cy.js                           00:04        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ √  2-libros.cy.js                           00:08        5        5        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ √  3-usuarios.cy.js                         00:06        6        6        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ √  4-navegacion.cy.js                       00:03        4        4        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    √  All specs passed!                        00:22       18       18        -        -        -
+
+-----------------------------|---------|----------|---------|---------|---------------------------------------------------------
+File                         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-----------------------------|---------|----------|---------|---------|---------------------------------------------------------
+All files                    |   77.51 |    78.36 |   79.72 |   79.51 |
+ src                         |   17.24 |    33.33 |   28.57 |   19.23 |
+  App.jsx                    |       0 |        0 |       0 |       0 |
+  arranque.jsx               |   19.04 |       50 |      20 |   22.22 | 15-18,25-38
+  main.jsx                   |    12.5 |        0 |       0 |    12.5 | 17-33
+ src/components              |   79.48 |     77.1 |   74.07 |   80.55 |
+  AvisoDatos.jsx             |      75 |       25 |     100 |   66.66 | 11
+  BarraCopias.jsx            |     100 |    91.66 |     100 |     100 | 4
+  Cargando.jsx               |     100 |       50 |     100 |     100 | 2
+  Cifra.jsx                  |       0 |        0 |       0 |       0 |
+  ContenidoRemoto.jsx        |     100 |      100 |     100 |     100 |
+  ErrorArranque.jsx          |       0 |        0 |       0 |       0 | 3
+  EstadoPrestamo.jsx         |     100 |       75 |     100 |     100 | 5
+  Layout.jsx                 |     100 |      100 |     100 |     100 |
+  LimiteErrores.jsx          |   45.45 |       25 |   28.57 |   44.44 | 11-15,22-41
+  MensajeError.jsx           |     100 |    86.66 |     100 |     100 | 31-32
+  TablaPrestamos.jsx         |     100 |    66.66 |     100 |     100 | 9
+  TarjetaLibro.jsx           |     100 |      100 |     100 |     100 |
+  VolverArriba.jsx           |     100 |      100 |     100 |     100 |
+ src/graphql                 |      50 |    33.33 |     100 |      50 |
+  cliente.js                 |     100 |      100 |     100 |     100 |
+  errores.js                 |   28.57 |    33.33 |     100 |   28.57 | 9-20
+ src/hooks                   |   94.44 |      100 |   76.47 |   96.29 |
+  useApi.js                  |   95.23 |      100 |    87.5 |     100 |
+  useConsultaVigente.js      |    92.3 |      100 |   57.14 |    90.9 | 30
+  useTitulo.js               |     100 |      100 |     100 |     100 |
+ src/pages                   |     100 |       90 |     100 |     100 |
+  DetalleLibro.jsx           |     100 |    66.66 |     100 |     100 | 26
+  DetalleUsuario.jsx         |     100 |       80 |     100 |     100 | 44,53
+  Inicio.jsx                 |     100 |      100 |     100 |     100 |
+  Libros.jsx                 |     100 |      100 |     100 |     100 |
+  NoEncontrada.jsx           |     100 |      100 |     100 |     100 |
+  SinUsuarioSeleccionado.jsx |       0 |        0 |       0 |       0 |
+  Usuarios.jsx               |     100 |    84.61 |     100 |     100 | 82,90
+ src/services                |   66.66 |    53.84 |   61.29 |   70.12 |
+  api.js                     |   66.66 |    53.84 |   61.29 |   70.12 | 71,75-79,99,106-107,115-119,128-137,164,167-168,179-186
+ src/store                   |   96.96 |      100 |     100 |   96.66 |
+  filtrosSlice.js            |     100 |      100 |     100 |     100 |
+  index.js                   |   92.85 |      100 |     100 |   92.85 | 12
+  preferenciasSlice.js       |     100 |      100 |     100 |     100 |
+ src/utils                   |   88.63 |    76.19 |   94.11 |   96.96 |
+  filtros.js                 |   94.44 |      100 |      90 |     100 |
+  formato.js                 |   84.61 |    58.33 |     100 |      95 | 57
+-----------------------------|---------|----------|---------|---------|---------------------------------------------------------
+
+=============================== Coverage summary ===============================
+Statements   : 77.51% ( 262/338 )
+Branches     : 78.36% ( 192/245 )
+Functions    : 79.72% ( 114/143 )
+Lines        : 79.51% ( 229/288 )
+================================================================================

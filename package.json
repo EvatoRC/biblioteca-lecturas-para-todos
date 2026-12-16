@@ -1,0 +1,69 @@
+{
+  "name": "biblioteca-lecturas-para-todos",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:e2e": "vite --mode e2e",
+    "build": "vite build",
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "jest",
+    "test:cobertura": "jest --coverage",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test:e2e": "start-server-and-test dev:e2e http://127.0.0.1:5173 cy:run && nyc report",
+    "cobertura:e2e": "nyc report"
+  },
+  "dependencies": {
+    "@apollo/client": "^4.3.8",
+    "@reduxjs/toolkit": "^2.16.0",
+    "graphql": "^16.15.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.1",
+    "react-router": "^8.5.1",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.4",
+    "@babel/preset-env": "^8.1.4",
+    "@babel/preset-react": "^8.0.1",
+    "@eslint/js": "^10.0.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "autoprefixer": "^10.7.1",
+    "babel-jest": "^30.5.2",
+    "cypress": "^16.4.0",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "gh-pages": "^6.3.0",
+    "globals": "^17.13.0",
+    "istanbul-lib-coverage": "^3.2.2",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "jest-fixed-jsdom": "^0.0.11",
+    "msw": "^2.15.0",
+    "nyc": "^18.0.0",
+    "postcss": "^8.5.35",
+    "start-server-and-test": "^3.0.13",
+    "tailwindcss": "^3.4.19",
+    "vite": "^8.3.6",
+    "vite-plugin-istanbul": "^9.0.1"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  }
+}

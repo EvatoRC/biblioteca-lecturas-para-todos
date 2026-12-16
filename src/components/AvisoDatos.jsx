@@ -1,0 +1,45 @@
+import { formatoMomento } from '../utils/formato'
+
+// Informa de cuándo son los datos que se están viendo y qué se puede hacer.
+//  - Todo bien: "Actualizado hoy a las 15:20" + opción de actualizar.
+//  - Revalidando: se siguen viendo los datos anteriores con "Actualizando...".
+//  - Falló la actualización pero hay datos: aviso con la fecha de esos datos y "Reintentar".
+export default function AvisoDatos({ fecha, origen, error, actualizando, onReintentar, que = 'datos' }) {
+  if (!fecha) return null
+
+  if (error && !actualizando) {
+    const fuente = origen === 'respaldo' ? 'la última copia guardada' : 'la última consulta exitosa'
+    return (
+      <div
+        className="mb-4 flex flex-col gap-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100"
+        role="status"
+        data-cy="aviso-datos"
+      >
+        <span>
+          ⚠️ No pudimos actualizar {que} ({error.message}). Lo que ves es {fuente}, de{' '}
+          <strong>{formatoMomento(fecha)}</strong>, y podría no estar al día.
+        </span>
+        <button className="btn btn-chico shrink-0" data-cy="reintentar" onClick={onReintentar}>
+          🔄 Reintentar
+        </button>
+      </div>
+    )
+  }
+
+  return (
+    <p className="texto-suave mb-4 flex items-center gap-2" role="status">
+      {actualizando ? (
+        <>
+          <span className="spinner h-4 w-4" /> Actualizando {que}...
+        </>
+      ) : (
+        <>
+          Actualizado {formatoMomento(fecha)} ·
+          <button className="enlace text-sm font-medium" onClick={onReintentar}>
+            Actualizar ahora
+          </button>
+        </>
+      )}
+    </p>
+  )
+}

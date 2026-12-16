@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+coverage
+cypress/screenshots
+cypress/videos
+cypress/downloads
+.nyc_output
+coverage-e2e

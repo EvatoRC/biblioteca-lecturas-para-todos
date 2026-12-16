@@ -1,0 +1,238 @@
+{
+  "generos": [
+    {
+      "id": "novela",
+      "nombre": "Novela"
+    },
+    {
+      "id": "cuento",
+      "nombre": "Cuento"
+    },
+    {
+      "id": "ensayo",
+      "nombre": "Ensayo"
+    }
+  ],
+  "libros": [
+    {
+      "isbn": "9780000000019",
+      "titulo": "El faro del sur",
+      "autor": "Rosa Fuentealba",
+      "anio": 1990,
+      "genero": "novela",
+      "copias": 3
+    },
+    {
+      "isbn": "9780000000026",
+      "titulo": "La casa de los relojes",
+      "autor": "Andrés Lagos",
+      "anio": 1991,
+      "genero": "novela",
+      "copias": 2
+    },
+    {
+      "isbn": "9780000000033",
+      "titulo": "Mar adentro en Chiloé",
+      "autor": "Inés Carvallo",
+      "anio": 1992,
+      "genero": "novela",
+      "copias": 4
+    },
+    {
+      "isbn": "9780000000040",
+      "titulo": "Los años del cobre",
+      "autor": "Rosa Fuentealba",
+      "anio": 1993,
+      "genero": "novela",
+      "copias": 3
+    },
+    {
+      "isbn": "9780000000057",
+      "titulo": "La última estación",
+      "autor": "Andrés Lagos",
+      "anio": 1994,
+      "genero": "novela",
+      "copias": 2
+    },
+    {
+      "isbn": "9780000000064",
+      "titulo": "Lluvia sobre Valdivia",
+      "autor": "Inés Carvallo",
+      "anio": 1995,
+      "genero": "novela",
+      "copias": 4
+    },
+    {
+      "isbn": "9780000000071",
+      "titulo": "El cartógrafo ciego",
+      "autor": "Rosa Fuentealba",
+      "anio": 1996,
+      "genero": "novela",
+      "copias": 3
+    },
+    {
+      "isbn": "9780000000088",
+      "titulo": "Noches de Atacama",
+      "autor": "Andrés Lagos",
+      "anio": 1997,
+      "genero": "novela",
+      "copias": 2
+    },
+    {
+      "isbn": "9780000000095",
+      "titulo": "La ciudad sumergida",
+      "autor": "Inés Carvallo",
+      "anio": 1998,
+      "genero": "novela",
+      "copias": 4
+    },
+    {
+      "isbn": "9780000000101",
+      "titulo": "El jardín de invierno",
+      "autor": "Rosa Fuentealba",
+      "anio": 1999,
+      "genero": "novela",
+      "copias": 3
+    },
+    {
+      "isbn": "9780000000118",
+      "titulo": "Cartas desde Magallanes",
+      "autor": "Andrés Lagos",
+      "anio": 2000,
+      "genero": "novela",
+      "copias": 2
+    },
+    {
+      "isbn": "9780000000125",
+      "titulo": "El puerto olvidado",
+      "autor": "Inés Carvallo",
+      "anio": 2001,
+      "genero": "novela",
+      "copias": 4
+    },
+    {
+      "isbn": "9780000010018",
+      "titulo": "Cuentos del andén",
+      "autor": "Pablo Ortúzar",
+      "anio": 2000,
+      "genero": "cuento",
+      "copias": 2
+    },
+    {
+      "isbn": "9780000010025",
+      "titulo": "Historias mínimas",
+      "autor": "Teresa Ibáñez",
+      "anio": 2001,
+      "genero": "cuento",
+      "copias": 2
+    },
+    {
+      "isbn": "9780000010032",
+      "titulo": "El zorro y la luna",
+      "autor": "Pablo Ortúzar",
+      "anio": 2002,
+      "genero": "cuento",
+      "copias": 2
+    },
+    {
+      "isbn": "9780000020017",
+      "titulo": "Pensar la ciudad",
+      "autor": "Marco Salinas",
+      "anio": 2015,
+      "genero": "ensayo",
+      "copias": 1
+    }
+  ],
+  "usuarios": [
+    {
+      "id": "U1",
+      "nombre": "Ana Pérez",
+      "email": "ana.perez@prueba.cl",
+      "tipo": "estudiante",
+      "fechaRegistro": "2025-03-01"
+    },
+    {
+      "id": "U2",
+      "nombre": "Bruno Díaz",
+      "email": "bruno.diaz@prueba.cl",
+      "tipo": "docente",
+      "fechaRegistro": "2025-04-10"
+    },
+    {
+      "id": "U3",
+      "nombre": "Carla Núñez",
+      "email": "carla.nunez@prueba.cl",
+      "tipo": "vecino",
+      "fechaRegistro": "2025-05-20"
+    },
+    {
+      "id": "U4",
+      "nombre": "Daniel Vera",
+      "email": "daniel.vera@prueba.cl",
+      "tipo": "vecino",
+      "fechaRegistro": "2025-06-15"
+    }
+  ],
+  "prestamos": [
+    {
+      "id": "T01",
+      "usuarioId": "U1",
+      "isbn": "9780000000019",
+      "fechaPrestamo": "2026-11-20",
+      "fechaDevolucionPrevista": "2026-12-04",
+      "fechaDevuelto": null,
+      "estado": "vencido",
+      "diasRestantes": -9
+    },
+    {
+      "id": "T02",
+      "usuarioId": "U1",
+      "isbn": "9780000010018",
+      "fechaPrestamo": "2026-12-05",
+      "fechaDevolucionPrevista": "2026-12-19",
+      "fechaDevuelto": null,
+      "estado": "activo",
+      "diasRestantes": 6
+    },
+    {
+      "id": "T03",
+      "usuarioId": "U2",
+      "isbn": "9780000000019",
+      "fechaPrestamo": "2026-12-08",
+      "fechaDevolucionPrevista": "2026-12-22",
+      "fechaDevuelto": null,
+      "estado": "activo",
+      "diasRestantes": 9
+    },
+    {
+      "id": "T04",
+      "usuarioId": "U4",
+      "isbn": "9780000000019",
+      "fechaPrestamo": "2026-11-25",
+      "fechaDevolucionPrevista": "2026-12-09",
+      "fechaDevuelto": null,
+      "estado": "vencido",
+      "diasRestantes": -4
+    },
+    {
+      "id": "T05",
+      "usuarioId": "U4",
+      "isbn": "9780000020017",
+      "fechaPrestamo": "2026-12-10",
+      "fechaDevolucionPrevista": "2026-12-24",
+      "fechaDevuelto": null,
+      "estado": "activo",
+      "diasRestantes": 11
+    },
+    {
+      "id": "T06",
+      "usuarioId": "U2",
+      "isbn": "9780000000026",
+      "fechaPrestamo": "2026-10-01",
+      "fechaDevolucionPrevista": "2026-10-15",
+      "fechaDevuelto": "2026-10-12",
+      "estado": "devuelto",
+      "diasRestantes": null
+    }
+  ]
+}
